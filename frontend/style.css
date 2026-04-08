@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+}
+
+.navbar h2 {
+  font-family: cursive;
+}
+
+.navbar input {
+  padding: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.navbar button {
+  margin-left: 5px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #0095f6;
+  color: white;
+}
+
+/* Container */
+.container {
+  width: 400px;
+  margin: 20px auto;
+}
+
+/* Create Post */
+.create-post {
+  background: white;
+  padding: 10px;
+  border: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.create-post textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+}
+
+/* Post */
+.post {
+  background: white;
+  border: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+/* Header */
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  font-weight: bold;
+}
+
+/* Image */
+.post img {
+  width: 100%;
+}
+
+/* Content */
+.post-content {
+  padding: 10px;
+}
+
+/* Actions */
+.post-actions {
+  padding: 10px;
+}
+
+.post-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Comment */
+.comment-box {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.comment-box input {
+  flex: 1;
+  border: none;
+  padding: 8px;
+}
+
+.comment-box button {
+  border: none;
+  background: none;
+  color: #0095f6;
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Social App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 🔔 Notification -->
+<div id="notification" class="notification"></div>
+
+<!-- Navbar -->
+<div class="navbar">
+  <h2>🌐 SocialApp</h2>
+
+  <input id="username" placeholder="Enter username">
+  <button onclick="login()">Login</button>
+
+  <!-- ✅ CREATE BUTTON ADDED HERE -->
+  <button id="newPostBtn">✨ Create</button>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+
+  <!-- Create Post -->
+  <div class="create-post">
+  <textarea id="postInput" placeholder="What's on your mind?"></textarea>
+
+  <!-- 📸 IMAGE UPLOAD -->
+  <input type="file" id="imageInput">
+
+  <button id="newPostBtn">Share</button>
+</div>
+
+  <!-- Feed -->
+  <div id="feed"></div>
+
+</div>
+
+<script>
+const API = "http://localhost:5000/api/posts";
+let currentUser = "";
+
+// 🔐 Login
+function login() {
+    currentUser = document.getElementById("username").value;
+    showNotification("Logged in as " + currentUser);
+    loadPosts();
+}
+
+// 🔔 Notification
+function showNotification(msg, type="success") {
+    const n = document.getElementById("notification");
+    n.innerText = msg;
+    n.className = `notification ${type} show`;
+
+    setTimeout(() => {
+        n.classList.remove("show");
+    }, 2000);
+}
+
+// 📝 Create Post
+async function createPost() {
+    const content = document.getElementById("postInput").value;
+
+    if (!content) return showNotification("Write something!", "error");
+
+    await fetch(API, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            userId: currentUser,
+            content
+        })
+    });
+
+    document.getElementById("postInput").value = "";
+    showNotification("Post created 🚀");
+    loadPosts();
+}
+
+// 📥 Load Posts
+async function loadPosts() {
+    const res = await fetch(API);
+    const posts = await res.json();
+
+    const feed = document.getElementById("feed");
+    feed.innerHTML = "";
+
+    posts.forEach(post => {
+        const div = document.createElement("div");
+        div.className = "post";
+
+        let commentsHTML = "";
+        post.comments.forEach(c => {
+            commentsHTML += `<p><b>${c.user}:</b> ${c.text}</p>`;
+        });
+
+        div.innerHTML = `
+  <div class="post-header">
+    ${post.userId}
+  </div>
+
+  ${post.image ? `<img src="${post.image}">` : ""}
+
+  <div class="post-content">
+    ${post.content}
+  </div>
+
+  <div class="post-actions">
+    ❤️ ${post.likes.length}
+    <button onclick="likePost('${post._id}')">Like</button>
+  </div>
+
+  <div class="comment-box">
+    <input placeholder="Add comment..." id="c-${post._id}">
+    <button onclick="commentPost('${post._id}')">Post</button>
+  </div>
+`;
+
+        feed.appendChild(div);
+    });
+}
+
+// ❤️ Like Post
+async function likePost(id) {
+    await fetch(`${API}/like/${id}`, {
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ userId: currentUser })
+    });
+
+    loadPosts();
+}
+
+// 💬 Comment
+async function commentPost(id) {
+    const text = document.getElementById(`c-${id}`).value;
+
+    await fetch(`${API}/comment/${id}`, {
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            user: currentUser,
+            text
+        })
+    });
+
+    showNotification("Comment added 💬");
+    loadPosts();
+}
+
+// 🎯 Connect button AFTER page loads (important fix)
+document.getElementById("newPostBtn").addEventListener("click", createPost);
+
+// 🚀 Load posts initially
+loadPosts();
+</script>
+
+</body>
+</html>
